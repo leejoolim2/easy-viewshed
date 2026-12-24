@@ -1,0 +1,65 @@
+<h2>Easy Viewshed: how to use it</h2>
+<p>This tool answers one question: <b>what can be seen from here, and from how high?</b>
+You place observers on the map, choose an elevation raster and press Run. The line at the bottom of the window always tells you what to do next.</p>
+
+<h3>Quick start</h3>
+<ol>
+<li><b>Save your QGIS project.</b> Results are stored next to it. If the project is not saved, they go to a temporary folder and may be deleted.</li>
+<li><b>Elevation.</b> Drag your elevation file (.tif) onto the map, then choose it. Under <i>Raster type</i>, say whether it is bare ground or includes buildings and trees. If you do not know, leave <i>Not sure</i>.</li>
+<li><b>Observers.</b> Press <i>Place observers on map</i> and click a place on the map. Drag to move it, right-click to delete it. <i>From layer</i> takes the points of a point layer.</li>
+<li><b>Eye heights.</b> In the table, double-click the <i>Eye heights</i> cell. 1.6 is a standing person. To compare floors, type several heights separated by commas: 1.6, 13.6, 43.6. If one floor is 3 m high, floor n = 1.6 + 3 x (n - 1) m, so floor 5 is 13.6 and floor 15 is 43.6.</li>
+<li><b>Target (optional).</b> Press <i>Add a target</i> to learn how much of the sea, a park or a mountain is visible. Choose its type and its layer.</li>
+<li><b>Run.</b> Set the radius and press <i>Run</i>. The answer is in the <i>Results</i> tab.</li>
+</ol>
+
+<h3>What the settings mean</h3>
+<table border="1" cellspacing="0" cellpadding="4" width="100%">
+<tr><th align="left">Setting</th><th align="left">Meaning</th></tr>
+<tr><td>Raster type</td><td>Does not change the calculation. It is written in the report because it changes what the result means.</td></tr>
+<tr><td>Eye height for new observers</td><td>Height above the ground for observers you add from now on. Observers already on the map do not change: edit them in the table.</td></tr>
+<tr><td>Target layer</td><td>Polygon layer: the area inside the polygons. Raster layer: all cells that are not 0 and not NoData. Up to six targets.</td></tr>
+<tr><td>Selected features only</td><td>Uses only the polygons selected on the map, for example one mountain from a layer with many.</td></tr>
+<tr><td>Radius</td><td>How far from each observer to calculate. It also sets the base of the percentages.</td></tr>
+<tr><td colspan="2"><b>Under <i>More options</i></b></td></tr>
+<tr><td>Height of what is seen</td><td>Height of the object you look at. 0 is the ground or water surface.</td></tr>
+<tr><td>Earth curvature and refraction</td><td>Matters more over long distances. Normally leave it on.</td></tr>
+<tr><td>Replace previous results</td><td>Deletes the layers and files of the previous run in this session, except the files of runs with a PDF report. Untick it to compare runs, for example two radii.</td></tr>
+<tr><td>Run as soon as ...</td><td>Calculates again each time you place or move an observer.</td></tr>
+</table>
+
+<h3>How to read the results</h3>
+<ul>
+<li><b>Coloured area on the map:</b> visible from that observer and eye height. Areas without colour are not visible or lie outside the radius.</li>
+<li><b>Overlap map:</b> yellow is seen by few, dark red by many. It appears when there is more than one observer or height.</li>
+<li><b>Sea visible (%)</b> (or the name of your target): share of that target's own area within the radius, not of the whole sea.</li>
+<li><b>All visible (%):</b> share of the whole area within the radius, land and water together. This is not the share of the sea.</li>
+<li><b>Results (old), OUT OF DATE:</b> you changed something after the run. Press <i>Run</i> again before you use the numbers.</li>
+<li><b>Hidden layers:</b> single viewsheds and target layers may be switched off. Tick them in the Layers panel.</li>
+</ul>
+<p><i>Copy table</i> puts the table on the clipboard. <i>Create report</i> makes a one-page PDF. <i>Open folder</i> shows all files, including results.csv and run_log.json with every setting.</p>
+
+<h3>Before you trust a number</h3>
+<ul>
+<li>A bare-ground raster ignores buildings and trees. A 30 m surface raster smooths single buildings away.</li>
+<li>If the raster includes buildings, eye height on a building is counted from the roof. For a lower floor, place the observer just outside the building. Next to a building, that building blocks the view behind it.</li>
+<li>Compare only results made with the same raster, radius and settings.</li>
+<li>Areas are measured on the map plane, not along slopes.</li>
+<li>Other programs give slightly different results. Check important views on site.</li>
+</ul>
+
+<h3>If something goes wrong</h3>
+<table border="1" cellspacing="0" cellpadding="4" width="100%">
+<tr><th align="left">Problem</th><th align="left">What to do</th></tr>
+<tr><td>Observers are outside the elevation raster</td><td>Check that the point is on the raster and that <i>Ground (m)</i> shows a number.</td></tr>
+<tr><td>The area is too large</td><td>Reduce the radius, or run distant observers separately.</td></tr>
+<tr><td>Results are in a TEMPORARY folder</td><td>Save the project (Ctrl+S), then press <i>Run</i> again.</td></tr>
+<tr><td>It looks like a mask, not elevation</td><td>You chose a layer with only 0 and 1, such as a sea layer, as elevation. Choose the elevation raster (DEM).</td></tr>
+<tr><td>More than two different values</td><td>The target raster is probably the wrong layer.</td></tr>
+<tr><td>I have no sea layer</td><td>If the sea is exactly 0 in your raster, use Raster &gt; Raster Calculator with "your_dem@1" = 0 and choose the result as target. Check it on the map: low land can also be 0.</td></tr>
+</table>
+
+<h3>Tips</h3>
+<ul>
+<li>This window floats over the map. To dock it, double-click its title bar. It opens the same way next time.</li>
+<li>To find your place on the map, add a layer you know, such as roads or buildings.</li>
+</ul>

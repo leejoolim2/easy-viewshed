@@ -1,0 +1,18 @@
+[general]
+name=Easy Viewshed
+qgisMinimumVersion=4.0
+qgisMaximumVersion=4.99
+supportsQt6=yes
+description=Click observers on the map, compare several eye heights, and get viewsheds, visible-sea shares, a table and a PDF report in one run.
+version=0.9.2
+author=Joolim Lee
+email=
+about=One-window viewshed analysis for planning studies and teaching. Click observers on the map, give each one one or more eye heights, choose an elevation raster and press Run. You get one viewshed per observer and height, an overlap map, a results table (CSV), a run log and an optional one-page PDF report. An optional target layer (for example the sea, a lake or a park) adds the share of that target that is visible. Uses the GDAL viewshed engine that ships with QGIS; no extra packages and no internet connection are needed. Instructions: press Help in the window, or Raster > Easy Viewshed > Help.
+tracker=https://github.com/leejoolim2/easy-viewshed/issues
+repository=https://github.com/leejoolim2/easy-viewshed
+license=GPL-2.0-or-later
+tags=viewshed,visibility,dem,landscape,sea view,urban planning,raster
+category=Raster
+icon=icon.svg
+experimental=True
+deprecated=False
