@@ -1,6 +1,6 @@
 # Validation
 
-Date: 24 December 2026. Plugin 0.9.0 (the calculation has not changed up to 1.0.0), GDAL viewshed engine in Edge mode.
+Date: 24 December 2026. Plugin 0.9.0 (the calculation has not changed in 0.9.2), GDAL viewshed engine in Edge mode.
 
 ## 1. Terrain with a known answer
 

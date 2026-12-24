@@ -1,10 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-24)
-
-First stable release. The calculation and the window are the same as in 0.9.2.
-
-## 0.9.2 (2026-12-24, pre-release)
+## 0.9.2 (2026-12-24)
 
 Easier to use, after a usability review. The calculation has not changed.
 
