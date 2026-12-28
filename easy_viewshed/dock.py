@@ -1264,9 +1264,10 @@ def style_visible(lyr, color, alpha=150):
         lyr.dataProvider(), 1, [QgsPalettedRasterRenderer.Class(1, c, "Visible")]))
 
 
-def style_overlap(lyr, n):
+def style_overlap(lyr, n, not_visible=True):
+    """Colour 1..n; cell value 0 (analysed, seen by none) is grey, NoData (not analysed) stays clear."""
     a, b = QColor("#ffe08a"), QColor("#b10026")
-    classes = []
+    classes = [QgsPalettedRasterRenderer.Class(0, QColor(128, 128, 128, 90), "Not visible")] if not_visible else []
     for k in range(1, n + 1):
         t = (k - 1) / max(1, n - 1)
         c = QColor(*(round(x + (y - x) * t) for x, y in

@@ -130,7 +130,7 @@ def create(run, path):
         layers = _overlay(run, crs, use)
         if part is None:
             lyr = QgsRasterLayer(run["overlap"], "overlap")
-            ui.style_overlap(lyr, len(rows))
+            ui.style_overlap(lyr, len(rows), not_visible=False)
             layers.append(lyr)
         else:
             r = part[0]

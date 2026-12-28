@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 (2026-12-28)
+
+First stable release.
+
+- Overlap layer: cells that no observer sees are shown in grey as "Not visible", so they differ from cells that were not analysed. The calculation has not changed.
+
 ## 0.9.2 (2026-12-24)
 
 Easier to use, after a usability review. The calculation has not changed.
